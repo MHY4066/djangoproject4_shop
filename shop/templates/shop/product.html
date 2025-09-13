@@ -1,0 +1,51 @@
+{% extends "shop/base.html" %}
+{% load humanize %}
+{% block content %}
+<br><br>
+<div class="container">
+    <div class="card mb-3">
+        <div class="row g-0">
+          <div class="col-md-4">
+            <img src="{{ product.picture.url }}" class="img-fluid rounded-start" alt="...">
+          </div>
+          <div class="col-md-8">
+            <div class="card-body">
+              <h5 class="card-title">{{ product.name }}</h5>
+              <p class="card-text">{{ product.description }}</p>
+              {% if product.is_sale %}
+                <p class="card-text">قیمت:<strike>{{ product.sale_price|intcomma }}</strike> {{ product.sale_price }}</p>
+              {% else %}
+                <p class="card-text">قیمت:{{ product.price|intcomma }}</p>
+              {% endif %}
+              <br><br>
+              <button class="btn btn-secondary" type="button" value="{{ product.id }}" id="add-cart">اضافه کردن به سبد خرید </button>
+              <a href="{% url "index" %}">رفتن به صفحه اصلی</a>
+            </div>
+          </div>
+        </div>
+    </div>
+</div>
+<br><br><br><br><br><br><br>
+<script>
+  //  کدهای زیر باعث میشود هرگاه روی دکمه کلیک شود اطلاعات به یو آر ال کارت اد ارسال میشود
+    $(document).on('click','#add-cart',function(e){
+        e.preventDefault(); // برای اینکه مطمئن بشم که روی این دکمه کلیک شده
+        $.ajax({ //  با استفاده از ایجکس میخوام یکسری اطلاعات بگیرم و به بک اند وب سایت ارسال کنم
+            type:'POST',
+            url:"{% url "cart_add" %}", // به کجا ارسال بشه؟
+            data:{   // اطلاعاتی که باید ارسال بشه
+              product_id:$('#add-cart').val(),
+              csrfmiddlewaretoken:'{{ csrf_token }}',
+              action:'post'
+            },
+            success:function(json){  // اگر اطلاعات با موفقیت به بک اند ارسال شد
+              //console.log(json)
+              document.getElementbyId('cart-quantity').textContent=json.qty
+            },
+            error:function(xhr,errmsg,err){  // اگر اطلاعات موقع ارسال به بک اند با شکست مواجه شد
+
+            }
+        })
+    })
+</script>
+{% endblock content %}

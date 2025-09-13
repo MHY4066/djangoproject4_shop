@@ -1,0 +1,65 @@
+{% extends "shop/base.html" %}
+{% load humanize %}
+{% block content %}
+    {% comment %} <header class="bg-dark py-5">
+        <div class="container px-4 px-lg-5 my-5">
+            <div class="text-center text-white">
+                <h1 class="display-4 fw-bolder"> سبد خرید</h1>
+                <p class="lead fw-normal text-white-50 mb-0">اضافه شدن به سبد خرید</p>
+            </div>
+        </div>
+    </header>
+    <footer class="py-5 bg-dark">
+        <div class="container">
+            <p class="m-0 text-center text-white">ساخته شده با &hearts; جنگو</p>
+        </div>
+    </footer>
+{% endblock content %} {% endcomment %}
+
+{% comment %} {% extends "shop/base.html" %}
+{% load humanize %}
+{% block content %} {% endcomment %}
+    <header class="bg-dark py-5">
+        <div class="container px-4 px-lg-5 my-5">
+            <div class="text-center text-white">
+                <h1 class="display-4 fw-bolder">سبد خرید</h1>
+                <p class="lead fw-normal text-white-50 mb-0">محتویات سبد خرید شما</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container my-5">
+        {% if cart %}
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>نام محصول</th>
+                        <th>تعداد</th>
+                        <th>قیمت واحد</th>
+                        <th>قیمت کل</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart %}
+                    <tr>
+                        <td>{{ item.product.name }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>{{ item.product.price|intcomma }} تومان</td>
+                        <td>{{ item.total_price|intcomma }} تومان</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <h4>مجموع کل: {{ cart.get_total_price|intcomma }} تومان</h4>
+        {% else %}
+            <p>سبد خرید شما خالی است.</p>
+        {% endif %}
+    </div>
+
+    <footer class="py-5 bg-dark">
+        <div class="container">
+            <p class="m-0 text-center text-white">ساخته شده با &hearts; جنگو</p>
+        </div>
+    </footer>
+{% endblock content %}
+
